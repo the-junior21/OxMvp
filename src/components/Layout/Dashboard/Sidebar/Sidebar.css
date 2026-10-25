@@ -1,0 +1,194 @@
+/* ---------- tokens ---------- */
+.sidebar.app-sidebar {
+  --app-sidebar-width: 16rem;
+  --app-sidebar-width-narrow: 4rem;
+  --app-bg: #4f5d73;
+  --app-text: #c3cad5;
+  --app-text-muted: #8f9bb0;
+  --app-text-active: #ffffff;
+  --app-hover-bg: rgba(255, 255, 255, 0.08);
+  --app-active-bg: rgba(255, 255, 255, 0.14);
+  --app-border: rgba(255, 255, 255, 0.1);
+  --app-accent: #e96701;
+
+  width: var(--app-sidebar-width);
+  background: var(--app-bg);
+  color: var(--app-text);
+  border: 0;
+  border-inline-end: 1px solid var(--app-border);
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1050; /* always above any backdrop/overlay */
+  overflow: hidden;
+  transition: width 0.25s ease, margin-inline-start 0.25s ease;
+}
+
+/* ---------- off-canvas at EVERY screen size ----------
+   hidden by default, the `show` class (burger / X button) opens it */
+.sidebar.app-sidebar {
+  margin-inline-start: calc(-1 * var(--app-sidebar-width));
+}
+.sidebar.app-sidebar.show {
+  margin-inline-start: 0;
+  box-shadow: 0 0 2rem rgba(0, 0, 0, 0.35);
+}
+
+/* sidebar floats over the page, so the content never leaves a gap for it */
+body .sidebar.app-sidebar ~ * {
+  --cui-sidebar-occupy-start: 0rem;
+}
+
+/* ---------- brand ---------- */
+.app-sidebar-brand {
+  position: relative;
+  height: 4rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--app-border);
+  color: var(--app-text-active);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.app-sidebar-brand-narrow { display: none; }
+
+.app-sidebar-close {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--app-text);
+  font-size: 1.1rem;
+}
+.app-sidebar-close:hover { background: var(--app-hover-bg); color: var(--app-text-active); }
+
+/* ---------- scrollable nav ---------- */
+.app-sidebar-nav {
+  min-height: 0;          /* lets the flex child shrink so overflow can scroll */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.5rem 0 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+.app-sidebar-nav::-webkit-scrollbar { width: 6px; }
+.app-sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+}
+.app-sidebar-nav::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
+
+/* ---------- links (items + group toggles) ---------- */
+.sidebar.app-sidebar .app-sidebar-nav a,
+.sidebar.app-sidebar .app-sidebar-nav .nav-link,
+.sidebar.app-sidebar .app-sidebar-nav button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.125rem 0.75rem;
+  padding: 0.6rem 0.85rem;
+  color: var(--app-text);
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: start;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.sidebar.app-sidebar .app-sidebar-nav .svg-inline--fa {
+  flex-shrink: 0;
+  width: 1.25rem;
+  opacity: 0.9;
+}
+.sidebar.app-sidebar .app-sidebar-nav a:hover,
+.sidebar.app-sidebar .app-sidebar-nav .nav-link:hover,
+.sidebar.app-sidebar .app-sidebar-nav button:hover {
+  background: var(--app-hover-bg);
+  color: var(--app-text-active);
+}
+.sidebar.app-sidebar .app-sidebar-nav a.active,
+.sidebar.app-sidebar .app-sidebar-nav .nav-link.active {
+  background: var(--app-active-bg);
+  color: var(--app-text-active);
+  box-shadow: inset 3px 0 0 var(--app-accent);
+}
+
+/* nested group items */
+.sidebar.app-sidebar .app-sidebar-nav ul ul a,
+.sidebar.app-sidebar .app-sidebar-nav .nav-group-items a {
+  padding-inline-start: 2.6rem;
+  font-size: 0.85rem;
+}
+
+/* section titles */
+.sidebar.app-sidebar .nav-title {
+  color: var(--app-text-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- bottom toggler ---------- */
+.app-sidebar-toggler {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  text-align: end;
+  color: var(--app-text-muted);
+  text-decoration: none;
+  border-top: 1px solid var(--app-border);
+}
+.app-sidebar-toggler:hover { color: var(--app-text-active); }
+.app-sidebar-toggler .sidebar-toggler-chevron { transition: transform 0.25s ease; }
+
+/* ---------- narrow (desktop only) ---------- */
+@media (min-width: 992px) {
+  .sidebar.app-sidebar.sidebar-narrow { width: var(--app-sidebar-width-narrow); }
+
+  .sidebar-narrow .app-sidebar-brand-full { display: none; }
+  .sidebar-narrow .app-sidebar-brand-narrow { display: block; }
+
+  .sidebar-narrow .nav-title,
+  .sidebar-narrow .nav-group-items,
+  .sidebar-narrow .app-sidebar-nav ul ul,
+  .sidebar-narrow .badge { display: none !important; }
+
+  .sidebar.sidebar-narrow .app-sidebar-nav a,
+  .sidebar.sidebar-narrow .app-sidebar-nav .nav-link,
+  .sidebar.sidebar-narrow .app-sidebar-nav button {
+    margin-inline: 0.5rem;
+    padding-inline: 0.8rem;
+  }
+
+  .sidebar-narrow .app-sidebar-toggler { text-align: center; padding-inline: 0; }
+  .sidebar-narrow .sidebar-toggler-chevron { transform: rotate(180deg); }
+}
+
+/* ---------- groups (accordion-free) ---------- */
+/* neutralise any max-height / overflow tricks left over from the template's SCSS */
+.sidebar.app-sidebar .nav-group-items {
+  display: block;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+}
+.sidebar.app-sidebar .nav-group-toggle { width: calc(100% - 1.5rem); }
+.sidebar.app-sidebar .nav-chevron { transition: transform 0.2s ease; }
+.sidebar.app-sidebar .nav-group.show > .nav-group-toggle .nav-chevron {
+  transform: rotate(180deg);
+}
