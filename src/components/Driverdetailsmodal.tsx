@@ -179,7 +179,7 @@ export default function DriverDetailsModal({
                       <Spinner as="span" size="sm" animation="border" aria-hidden="true" className="me-2" />
                     )}
                     {submitting ? "Approving..." : "Yes, approve"}
-                  </Button>
+                  </Button>{/*gg*/}
                 </>
               ) : (
                 <>
