@@ -18,7 +18,7 @@ const REJECTED_STATUS = "rejected";
 //    If your backend does not store a rejection reason, tell me and we add that field to it.
 const approveDriver = (id: string) => updateDriverStatus(id, APPROVED_STATUS);
 const rejectDriver = (id: string, reason: string) =>
-  updateDriverStatus(id, REJECTED_STATUS);
+  updateDriverStatus(id, REJECTED_STATUS,reason);
 
 type ToastState = { variant: "success" | "danger"; message: string } | null;
 

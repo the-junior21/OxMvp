@@ -8,9 +8,11 @@ import {
   faCode,
   faCar,
   faGauge,
+  faSquarePlus,
+  faPenSquare,
   faLayerGroup,
   faLocationArrow,
-  faPencil,
+  faTag,
   faPuzzlePiece,
   faRightToBracket,
   faClock,
@@ -53,8 +55,9 @@ export default async function SidebarNav() {
       </SidebarNavGroup>
       <SidebarNavTitle>{dict.sidebar.items.components}</SidebarNavTitle>
 
-      <SidebarNavGroup toggleIcon={faPuzzlePiece} toggleText={dict.sidebar.items.base}>
-        <SidebarNavItem href="#">{dict.sidebar.items.accordion}</SidebarNavItem>
+      <SidebarNavGroup toggleIcon={faTag} toggleText={dict.sidebar.items.offers}>
+        <SidebarNavItem  href="/dashboard/offers/addOffers" icon={faSquarePlus}>Add offers</SidebarNavItem>
+        <SidebarNavItem  href="/dashboard/offers/editAndViewOffers" icon={faPenSquare}>View offers</SidebarNavItem>
         <SidebarNavItem href="#">{dict.sidebar.items.breadcrumb}</SidebarNavItem>
         <SidebarNavItem href="#">{dict.sidebar.items.cards}</SidebarNavItem>
         <SidebarNavItem href="#">{dict.sidebar.items.carousel}</SidebarNavItem>

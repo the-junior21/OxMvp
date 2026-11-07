@@ -18,12 +18,15 @@ export async function getDriverById(id:string){
 }
 export async function updateDriverStatus(
   id:string,
-  status:"approved" | "rejected"
+  status:"approved" | "rejected",
+    reason?: string
+
 ){
   const response = await api.patch(
     `/api/admin/drivers/${id}/status`,
     {
       status,
+      reason,
     }
   )
   return response.data

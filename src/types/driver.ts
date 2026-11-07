@@ -9,7 +9,7 @@ export interface Driver {
   // --- seen in your data ---
   _id: string;
     user?: User | null;
-
+rejectionReason?: string | null;
   firstName: string;
   lastName: string;
   vehicleBrand: string;

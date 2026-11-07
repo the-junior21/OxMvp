@@ -165,6 +165,12 @@ export default function DriverDetailsModal({
                   ))}
                 </Row>
               </section>
+              {pageStatus === "rejected" && driver.rejectionReason && (
+  <div>
+    <strong>Rejection Reason:</strong>
+    <p>{driver.rejectionReason}</p>
+  </div>
+)}
             </Modal.Body>
 
             <Modal.Footer>
