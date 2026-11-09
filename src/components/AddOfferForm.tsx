@@ -96,7 +96,7 @@ const [uploading, setUploading] = useState(false);
   // a new URL gets a fresh chance to load
   useEffect(() => {
     setImageFailed(false);
-  }, [imageUrl]);
+  }, [imageUrl]);//last
 
   const setField = <K extends keyof FormValues>(field: K, value: FormValues[K]) =>
     setValues((prev) => ({ ...prev, [field]: value }));
